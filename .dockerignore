@@ -1,0 +1,6 @@
+.git
+.github
+tests
+aibuilder
+__pycache__
+*.pyc

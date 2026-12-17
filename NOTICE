@@ -1,0 +1,22 @@
+TransparencIA tool nodes for AI Builder
+Copyright 2026 AIR Institute
+
+Licensing
+- Code written by AIR Institute (the *_server.py tool nodes,
+  transparencia_api.py, tests/ and .github/) is under the MIT License (LICENSE).
+- server.py, entrypoint.sh and tool.proto are copied unchanged from the
+  AI Builder tool-node template (mcp_tool_nodes/arxiv). The Dockerfile is
+  derived from the same template; AIR Institute pinned the base image and added a shared client file,
+  image labels and a non-root user. These four files remain under the Apache
+  License 2.0 (LICENSES/Apache-2.0.txt).
+
+The template is published as the AI Builder documentation for the AIoD Open
+Call (https://gitlab.eclipse.org/eclipse/graphene/tutorials). Its notice reads:
+
+  Notices for Eclipse Graphene
+  This content is produced and maintained by the Eclipse Graphene project.
+  Project home: https://gitlab.eclipse.org/eclipse/graphene
+  Eclipse Graphene is a trademark of the Eclipse Foundation.
+  All content is the property of the respective authors or their employers.
+  This program and the accompanying materials are made available under the
+  terms of the Apache 2.0 license.

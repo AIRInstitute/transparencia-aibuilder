@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+message Empty {
+
+}
+
+// Unique layout on purpose: an Empty return would structurally match any
+// Empty input elsewhere on the canvas and invite bogus auto-links.
+message UplinkAck {
+    bool closed = 1;
+    uint32 messages_relayed = 2;
+}
+
+// One complete MCP JSON-RPC 2.0 message. Opaque to the pipeline.
+message McpEnvelope {
+    string session_id = 1;
+    bytes  jsonrpc    = 2;
+}
+
+service McpToolNode {
+    // Canvas wiring:
+    //   host.McpChannel out --> McpUplink
+    //   McpDownlink out ------> host.McpChannel in
+    rpc McpDownlink (Empty) returns (stream McpEnvelope);
+    rpc McpUplink (stream McpEnvelope) returns (UplinkAck);
+}

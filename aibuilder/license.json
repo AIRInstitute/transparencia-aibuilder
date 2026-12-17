@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/acumos/license-manager/master/license-manager-client-library/src/main/resources/schema/1.0.0/license-profile.json",
+  "keyword": "MIT",
+  "licenseName": "MIT License",
+  "copyright": {
+    "year": 2026,
+    "company": "AIR Institute",
+    "suffix": "Licensed under the MIT License; includes Apache-2.0 files from the AI Builder tool-node template (see NOTICE)"
+  },
+  "softwareType": "MCP tool node (gRPC)",
+  "companyName": "AIR Institute",
+  "additionalInfo": "https://github.com/AIRInstitute/transparencia-aibuilder/blob/main/NOTICE",
+  "rtuRequired": false
+}
