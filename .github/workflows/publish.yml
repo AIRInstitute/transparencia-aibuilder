@@ -67,5 +67,6 @@ jobs:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$REGISTRY_USER" --password-stdin
-          docker push "$IMAGE:$VERSION"
+          # GHCR sometimes answers "denied" when several new packages are created at once
+          for i in 1 2 3; do docker push "$IMAGE:$VERSION" && break; [ "$i" = 3 ] && exit 1; sleep $((i * 15)); done
           docker logout ghcr.io
