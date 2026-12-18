@@ -2,7 +2,8 @@
 name: Publish AI Builder images
 
 # Builds the five tool nodes and pushes them to GHCR.
-# Runs only when a maintainer pushes a v* tag or starts it by hand.
+# A v* tag (only repository admins can create one) builds, checks and pushes.
+# Starting it by hand only builds and checks: nothing is pushed.
 on:
   workflow_dispatch:
   push:
@@ -37,7 +38,7 @@ jobs:
     env:
       IMAGE: ghcr.io/airinstitute/${{ matrix.name }}
       SERVER_FILE: ${{ matrix.file }}
-      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'check' }}
       REGISTRY_USER: ${{ github.actor }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,6 +64,7 @@ jobs:
           esac
 
       - name: Push
+        if: github.ref_type == 'tag'
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

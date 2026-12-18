@@ -70,4 +70,13 @@ check("AI flag on every result", res["ai_generated_analysis"] is True)
 
 fake(Resp(200, "not a list"))
 check("odd body -> error dict", "error" in api.as_result("q", "es", "", 5, pick))
+same = api.same_article
+check("url: www, https, slash and utm ignored",
+      same("https://www.Example.com/a/b/?utm_source=x&utm_medium=y#top") == same("http://example.com/a/b"))
+check("url: real query parameters still count",
+      same("https://example.com/n?id=1") != same("https://example.com/n?id=2"))
+m = fake(Resp(200, [dict(ITEM, url="https://www.example.com/a"), dict(ITEM, url="https://example.com/b")]))
+r = api.as_result("q", "es", "http://example.com/a/?utm_campaign=z", 5, pick)
+check("news_url filter finds the article despite www and utm", r.get("count") == 1)
+
 sys.exit(fails)
