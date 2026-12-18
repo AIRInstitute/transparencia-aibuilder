@@ -90,9 +90,28 @@ def search(query: str, lang: str = "es", news_url: str = "") -> list:
         _cache[key] = (time.monotonic(), items)
 
     if news_url:
-        wanted = news_url.strip().rstrip("/")
-        items = [i for i in items if str(i.get("url", "")).rstrip("/") == wanted]
+        wanted = same_article(news_url)
+        items = [i for i in items if same_article(i.get("url")) == wanted]
     return items
+
+
+# query parameters that only track the visit and never change the article
+TRACKING = {"fbclid", "gclid", "mc_cid", "mc_eid", "ocid", "cmpid", "ref", "_ga"}
+
+
+def same_article(url) -> str:
+    """Comparable form of an article url: ignores http/https, www., case of the
+    host, a trailing slash, the #fragment and tracking parameters (utm_*, ...)."""
+    from urllib.parse import parse_qsl, urlencode, urlsplit
+
+    parts = urlsplit(str(url or "").strip())
+    if not parts.netloc:
+        return str(url or "").strip().rstrip("/")
+    host = parts.netloc.lower().removeprefix("www.")
+    query = sorted((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+                   if not (k.lower().startswith("utm_") or k.lower() in TRACKING))
+    path = parts.path.rstrip("/")
+    return f"{host}{path}" + (f"?{urlencode(query)}" if query else "")
 
 
 def base(item: dict) -> dict:

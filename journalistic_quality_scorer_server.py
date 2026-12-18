@@ -42,7 +42,8 @@ def quality_score(query: str, news_url: str = "", max_results: int = 5,
 
     Args:
         query: words from the headline or topic (max 200 chars)
-        news_url: optional exact article url to keep only that article
+        news_url: optional article url to keep only that article (http/https,
+            www., trailing slash and utm_* style parameters are ignored)
         max_results: 1-5
         lang: "es" or "en", language of the comments
     """
